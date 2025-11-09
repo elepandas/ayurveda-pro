@@ -1,0 +1,8 @@
+
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 10V90" stroke="#5C8D89" stroke-opacity="0.2" stroke-width="0.5"/>
+  <path d="M50 20C40 20 30 30 30 40C30 50 40 60 50 60" stroke="#5C8D89" stroke-opacity="0.2" stroke-width="0.5"/>
+  <path d="M50 30C60 30 70 40 70 50C70 60 60 70 50 70" stroke="#5C8D89" stroke-opacity="0.2" stroke-width="0.5"/>
+  <path d="M50 40C45 40 40 45 40 50C40 55 45 60 50 60" stroke="#5C8D89" stroke-opacity="0.2" stroke-width="0.5"/>
+  <path d="M50 50C55 50 60 55 60 60C60 65 55 70 50 70" stroke="#5C8D89" stroke-opacity="0.2" stroke-width="0.5"/>
+</svg>

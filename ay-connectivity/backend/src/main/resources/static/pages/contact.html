@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ridhvi Ayurveda</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../../public/lovable-uploads/77e811ca-9b1c-4ffa-a889-13b5fc6e7986.png" alt="Ridhvi Ayurveda Logo">
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="doctor.html" class="nav-link">Doctor</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+                <button class="btn-primary" onclick="location.href='#appointment'">Book Appointment</button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 80px;">
+        <!-- Hero Section -->
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-background">
+                <img src="../../public/lovable-uploads/ab676503-270b-4237-a5d2-b71825da3ad3.png" alt="Contact Background">
+            </div>
+            <div class="hero-content">
+                <h1>Get in Touch</h1>
+                <p>Ready to start your journey to wellness? Contact us today</p>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-info" style="background: white; padding: 60px 0;">
+            <div class="container">
+                <div class="form-grid">
+                    <div>
+                        <h2 style="color: #8B4513; margin-bottom: 30px;">Contact Information</h2>
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: #8B4513;">Address</h3>
+                            <p>123 Wellness Street<br>Ayurveda City, AC 12345</p>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: #8B4513;">Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: #8B4513;">Email</h3>
+                            <p>info@ridhviayurveda.com</p>
+                        </div>
+                        <div>
+                            <h3 style="color: #8B4513;">Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 style="color: #8B4513; margin-bottom: 30px;">Send us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">Name *</label>
+                                <input type="text" id="contactName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email *</label>
+                                <input type="email" id="contactEmail" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message *</label>
+                                <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Send Message</button>
+                        </form>
+                        <div id="contactFormResult"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Booking -->
+        <section id="appointment" class="appointment" style="background: #f8f9fa; padding: 60px 0;">
+            <div class="container">
+                <h2 style="text-align: center; color: #8B4513; margin-bottom: 40px;">Book Your Appointment</h2>
+                <div style="max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                    <form id="appointmentForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="1" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service *</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Select a service</option>
+                                    <option value="consultation">Ayurvedic Consultation</option>
+                                    <option value="panchakarma">Panchakarma Treatment</option>
+                                    <option value="massage">Therapeutic Massage</option>
+                                    <option value="diet">Dietary Consultation</option>
+                                    <option value="herbal">Herbal Medicine</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Preferred Date *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Preferred Time *</label>
+                                <select id="time" name="time" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="allergies">Allergies or Medical Conditions</label>
+                            <textarea id="allergies" name="allergies" rows="3" placeholder="Please mention any allergies or medical conditions we should be aware of"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Book Appointment</button>
+                    </form>
+                    <div id="appointmentFormResult"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ridhvi Ayurveda</h3>
+                    <p>Authentic Ayurvedic healing for modern wellness</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="services.html">Services</a>
+                    <a href="products.html">Products</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Admin</h3>
+                    <a href="#" onclick="AdminAuth.showLogin(); return false;">Admin Login</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ridhvi Ayurveda. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/contact.js"></script>
+</body>
+</html>

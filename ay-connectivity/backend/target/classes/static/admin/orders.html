@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders - Admin</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../public/lovable-uploads/77e811ca-9b1c-4ffa-a889-13b5fc6e7986.png" alt="Ridhvi Ayurveda Logo" class="admin-logo">
+                <span class="admin-title">Admin</span>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="dashboard.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="bookings.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                    </svg>
+                    Bookings
+                </a>
+                <a href="products.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    Products
+                </a>
+                <a href="orders.html" class="admin-nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 7h-3V6c0-1.1-.9-2-2-2H10c-1.1 0-2 .9-2 2v1H5c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 6h4v1h-4V6zm9 15H5V9h14v12z"/>
+                    </svg>
+                    Orders
+                </a>
+                <a href="blog.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    Blog
+                </a>
+                <a href="users.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 7c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5 5-2.24 5-5zm-5 6c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Users
+                </a>
+                <a href="settings.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                    Settings
+                </a>
+                <button class="admin-nav-item logout-btn" onclick="AdminAuthProtection.logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                    Logout
+                </button>
+            </nav>
+        </div>
+        
+        <div class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Orders</h1>
+                <div>
+                    <button class="btn-secondary" onclick="location.href='../index.html'" style="margin-right: 10px;">View Website</button>
+                    <button class="btn-primary" onclick="OrderManager.refreshOrders()">Refresh</button>
+                </div>
+            </div>
+
+            <div class="admin-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="admin-card">
+                    <h3>Total Orders</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--ayurveda-primary);" id="totalOrders">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Pending</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #f39c12;" id="pendingOrders">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Delivered</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #27ae60;" id="deliveredOrders">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Total Revenue</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--ayurveda-primary);" id="totalRevenue">₹0</div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>All Orders</h3>
+                    <div>
+                        <select id="statusFilter" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+                            <option value="">All Status</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="PROCESSING">Processing</option>
+                            <option value="SHIPPED">Shipped</option>
+                            <option value="DELIVERED">Delivered</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                        <button class="btn-primary" onclick="OrderManager.refreshOrders()">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <span class="close" onclick="OrderManager.closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="orderDetails">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/admin-auth.js"></script>
+    <script>
+        class OrderManager {
+            static orders = [];
+
+            static async init() {
+                await this.loadOrders();
+                this.setupEventListeners();
+            }
+
+            static async loadOrders() {
+                const tbody = document.getElementById('ordersTableBody');
+                tbody.innerHTML = '<tr><td colspan="7" class="loading">Loading orders...</td></tr>';
+                
+                try {
+                    const response = await fetch('/api/orders');
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    this.orders = await response.json();
+                    this.updateStats();
+                    this.displayOrders(this.orders);
+                } catch (error) {
+                    console.error('Error loading orders:', error);
+                    tbody.innerHTML = '<tr><td colspan="7" class="error">Failed to load orders</td></tr>';
+                    this.resetStats();
+                }
+            }
+
+            static resetStats() {
+                document.getElementById('totalOrders').textContent = '0';
+                document.getElementById('pendingOrders').textContent = '0';
+                document.getElementById('deliveredOrders').textContent = '0';
+                document.getElementById('totalRevenue').textContent = '₹0';
+            }
+
+            static updateStats() {
+                const total = this.orders.length;
+                const pending = this.orders.filter(o => o.status === 'PENDING').length;
+                const delivered = this.orders.filter(o => o.status === 'DELIVERED').length;
+                const revenue = this.orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0);
+
+                document.getElementById('totalOrders').textContent = total;
+                document.getElementById('pendingOrders').textContent = pending;
+                document.getElementById('deliveredOrders').textContent = delivered;
+                document.getElementById('totalRevenue').textContent = `₹${revenue.toFixed(2)}`;
+            }
+
+            static displayOrders(orders) {
+                const tbody = document.getElementById('ordersTableBody');
+                
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #666;">No orders found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = orders.map(order => `
+                    <tr>
+                        <td>#${this.escapeHtml(order.id.substring(0, 8))}</td>
+                        <td>${this.escapeHtml(order.customerName)}</td>
+                        <td>${this.escapeHtml(order.customerPhone)}</td>
+                        <td>₹${(order.totalAmount || 0).toFixed(2)}</td>
+                        <td>
+                            <select onchange="OrderManager.updateOrderStatus('${order.id}', this.value)" 
+                                style="padding: 4px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px;">
+                                <option value="PENDING" ${order.status === 'PENDING' ? 'selected' : ''}>Pending</option>
+                                <option value="PROCESSING" ${order.status === 'PROCESSING' ? 'selected' : ''}>Processing</option>
+                                <option value="SHIPPED" ${order.status === 'SHIPPED' ? 'selected' : ''}>Shipped</option>
+                                <option value="DELIVERED" ${order.status === 'DELIVERED' ? 'selected' : ''}>Delivered</option>
+                                <option value="CANCELLED" ${order.status === 'CANCELLED' ? 'selected' : ''}>Cancelled</option>
+                            </select>
+                        </td>
+                        <td>${this.formatDate(order.createdAt)}</td>
+                        <td>
+                            <button class="btn-secondary" onclick="OrderManager.viewOrder('${order.id}')" style="font-size: 12px; padding: 4px 8px;">View</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            static escapeHtml(text) {
+                if (!text) return '';
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            static formatDate(dateString) {
+                if (!dateString) return 'N/A';
+                try {
+                    return new Date(dateString).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                } catch (e) {
+                    return 'Invalid Date';
+                }
+            }
+
+            static async updateOrderStatus(orderId, newStatus) {
+                try {
+                    const order = this.orders.find(o => o.id === orderId);
+                    if (!order) throw new Error('Order not found');
+                    
+                    const oldStatus = order.status;
+                    let inventoryMessage = '';
+                    
+                    // Show inventory impact message
+                    if (oldStatus === 'PENDING' && newStatus === 'PROCESSING') {
+                        inventoryMessage = '\n\nNote: Product inventory will be reduced.';
+                    } else if (oldStatus === 'PROCESSING' && newStatus === 'CANCELLED') {
+                        inventoryMessage = '\n\nNote: Product inventory will be restored.';
+                    }
+                    
+                    if (inventoryMessage && !confirm(`Update order status from ${oldStatus} to ${newStatus}?${inventoryMessage}`)) {
+                        await this.loadOrders(); // Reset dropdown
+                        return;
+                    }
+
+                    const response = await fetch(`/api/orders/${orderId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: newStatus })
+                    });
+
+                    if (!response.ok) throw new Error('Failed to update order status');
+
+                    // Update local data
+                    order.status = newStatus;
+                    this.updateStats();
+                    this.displayOrders(this.orders);
+                    
+                    let successMessage = 'Order status updated successfully';
+                    if (inventoryMessage) {
+                        successMessage += inventoryMessage.replace('Note: ', ' ');
+                    }
+                    alert(successMessage);
+                } catch (error) {
+                    console.error('Error updating order status:', error);
+                    alert('Failed to update order status: ' + error.message);
+                    await this.loadOrders(); // Reload to reset dropdown
+                }
+            }
+
+            static viewOrder(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                let orderItems = [];
+                try {
+                    orderItems = JSON.parse(order.orderItems || '[]');
+                } catch (e) {
+                    console.error('Error parsing order items:', e);
+                    orderItems = [];
+                }
+                
+                document.getElementById('orderDetails').innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <h4>Order #${this.escapeHtml(order.id.substring(0, 8))}</h4>
+                        <p><strong>Date:</strong> ${this.formatDate(order.createdAt)}</p>
+                        <p><strong>Status:</strong> ${this.escapeHtml(order.status)}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4>Customer Information</h4>
+                        <p><strong>Name:</strong> ${this.escapeHtml(order.customerName)}</p>
+                        <p><strong>Email:</strong> ${this.escapeHtml(order.customerEmail)}</p>
+                        <p><strong>Phone:</strong> ${this.escapeHtml(order.customerPhone)}</p>
+                        <p><strong>Delivery Address:</strong><br>${this.escapeHtml(order.deliveryAddress)}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4>Order Items</h4>
+                        ${orderItems.length > 0 ? orderItems.map(item => `
+                            <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+                                <div>
+                                    <strong>${this.escapeHtml(item.name || 'Unknown Item')}</strong><br>
+                                    <small>Quantity: ${item.quantity || 0}</small>
+                                </div>
+                                <div>₹${((item.price || 0) * (item.quantity || 0)).toFixed(2)}</div>
+                            </div>
+                        `).join('') : '<p>No items found</p>'}
+                        <div style="display: flex; justify-content: space-between; padding: 15px 10px; font-weight: bold; border-top: 2px solid var(--ayurveda-primary);">
+                            <span>Total:</span>
+                            <span>₹${(order.totalAmount || 0).toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('orderModal').style.display = 'block';
+            }
+
+            static closeModal() {
+                document.getElementById('orderModal').style.display = 'none';
+            }
+
+            static async refreshOrders() {
+                await this.loadOrders();
+            }
+
+            static setupEventListeners() {
+                document.getElementById('statusFilter').addEventListener('change', (e) => {
+                    const selectedStatus = e.target.value;
+                    const filteredOrders = selectedStatus 
+                        ? this.orders.filter(o => o.status === selectedStatus)
+                        : this.orders;
+                    this.displayOrders(filteredOrders);
+                });
+
+                document.getElementById('orderModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'orderModal') this.closeModal();
+                });
+            }
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            OrderManager.init();
+        });
+    </script>
+</body>
+</html>

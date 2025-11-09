@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Ridhvi Ayurveda</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        }
+        
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8B4513;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: #A0522D;
+        }
+        
+        .login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .login-footer p {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8B4513;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <a href="../index.html" class="back-link">← Back to Website</a>
+            
+            <div class="login-header">
+                <h1>Admin Login</h1>
+                <p>Sign in to access the administration dashboard</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="admin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+            
+            <div id="loginResult"></div>
+            
+            <div class="login-footer">
+                <p>Admin access only. Unauthorized access is prohibited.</p>
+                <p style="margin-top: 10px; font-size: 11px; color: #999;">
+                    Demo credentials: admin / ayurveda123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        class AdminLogin {
+            static init() {
+                const loginForm = document.getElementById('loginForm');
+                const loginBtn = document.getElementById('loginBtn');
+                const resultDiv = document.getElementById('loginResult');
+
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(loginForm);
+                    const credentials = Object.fromEntries(formData);
+                    
+                    // Validate credentials
+                    if (!credentials.username || !credentials.password) {
+                        UI.showError(resultDiv, 'Please enter both username and password');
+                        return;
+                    }
+                    
+                    loginBtn.disabled = true;
+                    loginBtn.textContent = 'Signing in...';
+                    
+                    try {
+                        // Simulate authentication (replace with actual backend call)
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        
+                        if (credentials.username === 'admin' && credentials.password === 'ayurveda123') {
+                            // Set admin session
+                            localStorage.setItem('adminLoggedIn', 'true');
+                            localStorage.setItem('adminLoginTime', Date.now().toString());
+                            
+                            UI.showSuccess(resultDiv, 'Login successful! Redirecting...');
+                            
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1500);
+                        } else {
+                            UI.showError(resultDiv, 'Invalid username or password');
+                        }
+                    } catch (error) {
+                        UI.showError(resultDiv, 'Login failed. Please try again.');
+                    } finally {
+                        loginBtn.disabled = false;
+                        loginBtn.textContent = 'Sign In';
+                    }
+                });
+            }
+            
+            static checkExistingSession() {
+                const isLoggedIn = localStorage.getItem('adminLoggedIn');
+                const loginTime = localStorage.getItem('adminLoginTime');
+                
+                if (isLoggedIn === 'true' && loginTime) {
+                    const now = Date.now();
+                    const sessionAge = now - parseInt(loginTime);
+                    const maxAge = 24 * 60 * 60 * 1000; // 24 hours
+                    
+                    if (sessionAge < maxAge) {
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        // Session expired
+                        localStorage.removeItem('adminLoggedIn');
+                        localStorage.removeItem('adminLoginTime');
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AdminLogin.checkExistingSession();
+            AdminLogin.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Ridhvi Ayurveda</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="pattern-bg">
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../public/lovable-uploads/77e811ca-9b1c-4ffa-a889-13b5fc6e7986.png" alt="Ridhvi Ayurveda Logo">
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="doctor.html" class="nav-link">Doctor</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button class="btn-primary" onclick="location.href='contact.html#appointment'">Book Appointment</button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 80px;">
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 60vh;">
+            <div class="hero-background">
+                <img src="../public/lovable-uploads/ab676503-270b-4237-a5d2-b71825da3ad3.png" alt="Blog Background">
+            </div>
+            <div class="hero-content">
+                <h1>Ayurveda Insights & Wellness Tips</h1>
+                <p>Discover ancient wisdom for modern living through our expert articles and guides</p>
+            </div>
+        </section>
+
+        <!-- Ayurvedic Divider -->
+        <div class="ayurvedic-divider"></div>
+
+        <!-- Blog Posts Section -->
+        <section style="background: white; padding: 80px 0;">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+                    <h2 style="color: var(--ayurveda-primary); font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin: 0;">Latest Articles</h2>
+                    <button class="btn-primary" onclick="BlogPage.showSubmissionForm()">Submit Article</button>
+                </div>
+                
+                <div class="services-grid" id="blogPostsGrid">
+                    <div class="loading">Loading blog posts...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ayurvedic Divider -->
+        <div class="ayurvedic-divider"></div>
+
+        <!-- Categories Section -->
+        <section style="background: var(--ayurveda-light); padding: 80px 0;">
+            <div class="container">
+                <h2 style="text-align: center; color: var(--ayurveda-primary); font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin-bottom: 50px;">Explore Topics</h2>
+                <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="service-card">
+                        <img src="../public/images/icons/herbs.svg" alt="Herbal Medicine" style="width: 50px; height: 50px; margin-bottom: 20px;">
+                        <h3>Herbal Medicine</h3>
+                        <p>Learn about powerful Ayurvedic herbs and their therapeutic properties for various health conditions.</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="../public/images/icons/diet.svg" alt="Nutrition" style="width: 50px; height: 50px; margin-bottom: 20px;">
+                        <h3>Ayurvedic Nutrition</h3>
+                        <p>Discover how to eat according to your constitution and seasonal guidelines for optimal digestion.</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="../public/images/icons/mental.svg" alt="Wellness" style="width: 50px; height: 50px; margin-bottom: 20px;">
+                        <h3>Mind-Body Wellness</h3>
+                        <p>Explore practices for mental clarity, emotional balance, and spiritual well-being through Ayurveda.</p>
+                    </div>
+                    <div class="service-card">
+                        <img src="../public/images/icons/panchakarma.svg" alt="Therapies" style="width: 50px; height: 50px; margin-bottom: 20px;">
+                        <h3>Therapeutic Practices</h3>
+                        <p>Learn about traditional Ayurvedic therapies and treatments for healing and rejuvenation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Start Your Wellness Journey?</h2>
+                <p>Get personalized guidance from our experienced Ayurvedic physician</p>
+                <button class="btn-primary" onclick="location.href='contact.html#appointment'">Book Your Consultation</button>
+            </div>
+        </section>
+
+        <!-- Blog Submission Modal -->
+        <div id="submissionModal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h2>Submit Your Article</h2>
+                    <span class="close" id="closeSubmission">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="submissionForm">
+                        <div class="form-group">
+                            <label for="submitTitle">Article Title *</label>
+                            <input type="text" id="submitTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="submitAuthor">Your Name *</label>
+                            <input type="text" id="submitAuthor" name="author" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="submitExcerpt">Brief Summary</label>
+                            <textarea id="submitExcerpt" name="excerpt" rows="2" placeholder="Brief description of your article"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="submitContent">Article Content *</label>
+                            <textarea id="submitContent" name="content" rows="8" required placeholder="Write your article content here..."></textarea>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">Note: Your article will be reviewed by our team before publication.</p>
+                        <div style="text-align: center;">
+                            <button type="submit" class="btn-primary">Submit for Review</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../public/lovable-uploads/6f3984c4-b3ab-46ec-809b-6b48d5a065c8.png" alt="Ridhvi Ayurveda Logo">
+                    </div>
+                    <p>Ridhvi Ayurveda is dedicated to promoting health and wellness through traditional Ayurvedic practices combined with modern healthcare approaches.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="../index.html">Home</a>
+                    <a href="doctor.html">About Doctor</a>
+                    <a href="services.html">Our Services</a>
+                    <a href="products.html">Our Products</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="contact.html#appointment">Book Appointment</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <a href="services.html">Ayurvedic Consultation</a>
+                    <a href="services.html">Panchakarma Therapy</a>
+                    <a href="services.html">Herbal Medications</a>
+                    <a href="services.html">Diet & Lifestyle Counseling</a>
+                    <a href="services.html">Ayurvedic Massage</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <span>123 Ayurveda Lane, Wellness District, City, Country, 12345</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <span>+1 234 567 8901</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <a href="mailto:info@ridhviayurveda.com">info@ridhviayurveda.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                        <span>Mon - Fri: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</span>
+                    </div>
+                    <div class="contact-item" style="margin-top: 15px;">
+                        <a href="#" onclick="AdminAuth.showLogin(); return false;" style="color: #8B4513; text-decoration: none; font-size: 14px;">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ridhvi Ayurveda. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        class BlogPage {
+            static posts = [];
+
+            static async init() {
+                await this.checkPageVisibility();
+                await this.loadPosts();
+            }
+
+            static async checkPageVisibility() {
+                try {
+                    const response = await fetch('/api/page-settings/blog');
+                    if (response.ok) {
+                        const settings = await response.json();
+                        if (!settings.enabled) {
+                            document.body.innerHTML = '<div style="text-align: center; padding: 100px; font-family: Arial;"><h1>Page Not Available</h1><p>This page is currently disabled.</p><a href="../index.html">Return to Home</a></div>';
+                            return;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error checking page visibility:', error);
+                }
+            }
+
+            static async loadPosts() {
+                const postsContainer = document.getElementById('blogPostsGrid');
+                postsContainer.innerHTML = '<div class="loading">Loading blog posts...</div>';
+                
+                try {
+                    const response = await fetch('/api/blog-posts');
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    this.posts = await response.json();
+                    console.log('Website loaded posts:', this.posts);
+                    this.displayPosts();
+                } catch (error) {
+                    console.error('Error loading blog posts:', error);
+                    postsContainer.innerHTML = '<div class="error">Failed to load blog posts. Please try again later.</div>';
+                }
+            }
+
+            static displayPosts() {
+                const publishedPosts = this.posts.filter(post => post.status === 'published');
+                const postsContainer = document.getElementById('blogPostsGrid');
+                
+                if (publishedPosts.length === 0) {
+                    postsContainer.innerHTML = '<div style="text-align: center; color: #666; grid-column: 1/-1;">No published articles available</div>';
+                    return;
+                }
+
+                postsContainer.innerHTML = publishedPosts.map(post => `
+                    <article class="service-card" style="text-align: left;">
+                        <img src="${post.featuredImage || '../public/lovable-uploads/ab676503-270b-4237-a5d2-b71825da3ad3.png'}" alt="${post.title}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+                        <div style="padding: 0 10px;">
+                            <span style="color: var(--ayurveda-dark); font-size: 0.9rem; font-family: 'Open Sans', sans-serif;">${new Date(post.createdAt).toLocaleDateString()}</span>
+                            <h3 style="margin: 10px 0 15px 0;">${post.title}</h3>
+                            <p style="margin-bottom: 20px; line-height: 1.6;">${post.excerpt}</p>
+                            <button class="btn-secondary" onclick="BlogPage.openPost('${post.id}')">Read More</button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            static showSubmissionForm() {
+                document.getElementById('submissionModal').style.display = 'block';
+            }
+
+            static async submitArticle(formData) {
+                try {
+                    const articleData = {
+                        title: formData.get('title'),
+                        author: formData.get('author'),
+                        excerpt: formData.get('excerpt'),
+                        content: formData.get('content'),
+                        status: 'pending'
+                    };
+
+                    const response = await fetch('/api/blog-posts', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(articleData)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to submit article');
+                    }
+                    
+                    alert('Article submitted successfully! It will be reviewed before publication.');
+                    document.getElementById('submissionModal').style.display = 'none';
+                    document.getElementById('submissionForm').reset();
+                    // Refresh posts to show any changes
+                    await this.loadPosts();
+                } catch (error) {
+                    console.error('Error submitting article:', error);
+                    alert('Failed to submit article. Please try again.');
+                }
+            }
+
+            static openPost(postId) {
+                window.location.href = `blog-post.html?id=${postId}`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            BlogPage.init();
+            
+            // Setup submission modal
+            const closeSubmission = document.getElementById('closeSubmission');
+            const submissionModal = document.getElementById('submissionModal');
+            const submissionForm = document.getElementById('submissionForm');
+            
+            closeSubmission.addEventListener('click', () => {
+                submissionModal.style.display = 'none';
+            });
+            
+            submissionForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await BlogPage.submitArticle(new FormData(submissionForm));
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === submissionModal) {
+                    submissionModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

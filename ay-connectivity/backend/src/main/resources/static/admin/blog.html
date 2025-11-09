@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Blog - Admin</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="../public/lovable-uploads/77e811ca-9b1c-4ffa-a889-13b5fc6e7986.png" alt="Ridhvi Ayurveda Logo" class="admin-logo">
+                <span class="admin-title">Admin</span>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="dashboard.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="bookings.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                    </svg>
+                    Bookings
+                </a>
+                <a href="products.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    Products
+                </a>
+                <a href="orders.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 7h-3V6c0-1.1-.9-2-2-2H10c-1.1 0-2 .9-2 2v1H5c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 6h4v1h-4V6zm9 15H5V9h14v12z"/>
+                    </svg>
+                    Orders
+                </a>
+                <a href="blog.html" class="admin-nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    Blog
+                </a>
+                <a href="users.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 7c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5 5-2.24 5-5zm-5 6c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Users
+                </a>
+                <a href="settings.html" class="admin-nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                    Settings
+                </a>
+                <button class="admin-nav-item logout-btn" onclick="AdminAuthProtection.logout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                    Logout
+                </button>
+            </nav>
+        </div>
+        
+        <div class="admin-main">
+            <div class="admin-header">
+                <h1>Manage Blog Posts</h1>
+                <div>
+                    <button class="btn-secondary" onclick="location.href='../index.html'" style="margin-right: 10px;">View Website</button>
+                    <button class="btn-primary" onclick="BlogManager.showAddForm()">Add New Post</button>
+                </div>
+            </div>
+
+            <div class="admin-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="admin-card">
+                    <h3>Total Posts</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--ayurveda-primary);" id="totalPosts">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Published</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #27ae60;" id="publishedPosts">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Pending Review</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #f39c12;" id="pendingPosts">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>Draft</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #e74c3c;" id="draftPosts">0</div>
+                </div>
+                <div class="admin-card">
+                    <h3>This Month</h3>
+                    <div style="font-size: 2rem; font-weight: bold; color: #3498db;" id="monthlyPosts">0</div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>All Blog Posts</h3>
+                    <div>
+                        <select id="statusFilter" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+                            <option value="">All Status</option>
+                            <option value="published">Published</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                        <button class="btn-primary" onclick="BlogManager.refreshPosts()">Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="postsTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading blog posts...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Post Modal -->
+    <div id="postModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Post</h2>
+                <span class="close" onclick="BlogManager.closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="postForm">
+                <div class="form-group">
+                    <label for="postTitle">Title *</label>
+                    <input type="text" id="postTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="postAuthor">Author *</label>
+                    <input type="text" id="postAuthor" name="author" required value="Dr. Priya Sharma">
+                </div>
+                <div class="form-group">
+                    <label for="postExcerpt">Excerpt</label>
+                    <textarea id="postExcerpt" name="excerpt" rows="2" placeholder="Brief summary of the post"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">Content *</label>
+                    <textarea id="postContent" name="content" rows="8" required placeholder="Write your blog post content here..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postImage">Featured Image URL (Optional)</label>
+                    <input type="url" id="postImage" name="featuredImage" placeholder="Leave empty to use default image">
+                    <small style="color: #666; font-size: 0.9rem;">If not provided, a default Ayurveda image will be used</small>
+                </div>
+                <div class="form-group">
+                    <label for="postStatus">Status *</label>
+                    <select id="postStatus" name="status" required>
+                        <option value="draft">Draft</option>
+                        <option value="pending">Pending Review</option>
+                        <option value="published">Published</option>
+                    </select>
+                </div>
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button type="button" class="btn-secondary" onclick="BlogManager.closeModal()">Cancel</button>
+                        <button type="submit" class="btn-primary" style="margin-left: 10px;">Save Post</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="commentsModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Manage Comments</h2>
+                <span class="close" onclick="BlogManager.closeCommentsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="commentsContent">
+                    <div class="loading">Loading comments...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/admin-auth.js"></script>
+    <script>
+        class BlogManager {
+            static posts = [];
+            static editingId = null;
+
+            static async init() {
+                await this.loadPosts();
+                this.setupEventListeners();
+            }
+
+            static async loadPosts() {
+                const tbody = document.getElementById('postsTableBody');
+                tbody.innerHTML = '<tr><td colspan="5" class="loading">Loading blog posts...</td></tr>';
+                
+                try {
+                    const response = await fetch('/api/blog-posts');
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    this.posts = await response.json();
+                    this.updateStats();
+                    this.displayPosts(this.posts);
+                } catch (error) {
+                    console.error('Error loading posts:', error);
+                    tbody.innerHTML = '<tr><td colspan="5" class="error">Failed to load blog posts</td></tr>';
+                    this.resetStats();
+                }
+            }
+
+            static resetStats() {
+                document.getElementById('totalPosts').textContent = '0';
+                document.getElementById('publishedPosts').textContent = '0';
+                document.getElementById('pendingPosts').textContent = '0';
+                document.getElementById('draftPosts').textContent = '0';
+                document.getElementById('monthlyPosts').textContent = '0';
+            }
+
+            static updateStats() {
+                const total = this.posts.length;
+                const published = this.posts.filter(p => p.status === 'published').length;
+                const pending = this.posts.filter(p => p.status === 'pending').length;
+                const draft = this.posts.filter(p => p.status === 'draft').length;
+                
+                const currentMonth = new Date().getMonth();
+                const currentYear = new Date().getFullYear();
+                const monthly = this.posts.filter(p => {
+                    const postDate = new Date(p.createdAt);
+                    return postDate.getMonth() === currentMonth && postDate.getFullYear() === currentYear;
+                }).length;
+
+                document.getElementById('totalPosts').textContent = total;
+                document.getElementById('publishedPosts').textContent = published;
+                document.getElementById('pendingPosts').textContent = pending;
+                document.getElementById('draftPosts').textContent = draft;
+                document.getElementById('monthlyPosts').textContent = monthly;
+            }
+
+            static displayPosts(posts) {
+                const tbody = document.getElementById('postsTableBody');
+                
+                if (posts.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #666;">No blog posts found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = posts.map(post => `
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">${this.escapeHtml(post.title)}</div>
+                            <div style="font-size: 0.9rem; color: #666; margin-top: 4px;">${post.excerpt ? this.escapeHtml(post.excerpt.substring(0, 80)) + '...' : 'No excerpt'}</div>
+                        </td>
+                        <td>${this.escapeHtml(post.author)}</td>
+                        <td>
+                            <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; 
+                                background: ${this.getStatusColor(post.status).bg}; 
+                                color: ${this.getStatusColor(post.status).text};">
+                                ${post.status.charAt(0).toUpperCase() + post.status.slice(1)}
+                            </span>
+                        </td>
+                        <td>${this.formatDate(post.createdAt)}</td>
+                        <td>
+                            ${post.status === 'pending' ? `<button class="btn-primary" onclick="BlogManager.approvePost('${post.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Approve</button>` : ''}
+                            <button class="btn-secondary" onclick="BlogManager.editPost('${post.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Edit</button>
+                            <button class="btn-secondary" onclick="BlogManager.viewComments('${post.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Comments</button>
+                            <button class="btn-danger" onclick="BlogManager.deletePost('${post.id}')" style="font-size: 12px; padding: 4px 8px;">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            static escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            static getStatusColor(status) {
+                switch(status) {
+                    case 'published': return { bg: '#d4edda', text: '#155724' };
+                    case 'pending': return { bg: '#fff3cd', text: '#856404' };
+                    case 'draft': return { bg: '#f8d7da', text: '#721c24' };
+                    default: return { bg: '#e2e3e5', text: '#383d41' };
+                }
+            }
+
+            static formatDate(dateString) {
+                if (!dateString) return 'N/A';
+                try {
+                    return new Date(dateString).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                } catch (e) {
+                    return 'Invalid Date';
+                }
+            }
+
+            static async approvePost(id) {
+                try {
+                    const post = this.posts.find(p => p.id === id);
+                    if (!post) throw new Error('Post not found');
+
+                    const updatedPost = { ...post, status: 'published' };
+                    const response = await fetch(`/api/blog-posts/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedPost)
+                    });
+
+                    if (!response.ok) throw new Error('Failed to approve post');
+                    
+                    await this.loadPosts();
+                    alert('Post approved and published successfully');
+                } catch (error) {
+                    console.error('Error approving post:', error);
+                    alert('Failed to approve post: ' + error.message);
+                }
+            }
+
+            static showAddForm() {
+                this.editingId = null;
+                document.getElementById('modalTitle').textContent = 'Add New Post';
+                document.getElementById('postForm').reset();
+                document.getElementById('postAuthor').value = 'Dr. Priya Sharma';
+                document.getElementById('postStatus').value = 'draft';
+                document.getElementById('postModal').style.display = 'block';
+            }
+
+            static editPost(id) {
+                const post = this.posts.find(p => p.id === id);
+                if (!post) return;
+
+                this.editingId = id;
+                document.getElementById('modalTitle').textContent = 'Edit Post';
+                document.getElementById('postTitle').value = post.title || '';
+                document.getElementById('postAuthor').value = post.author || '';
+                document.getElementById('postExcerpt').value = post.excerpt || '';
+                document.getElementById('postContent').value = post.content || '';
+                document.getElementById('postImage').value = post.featuredImage || '';
+                document.getElementById('postStatus').value = post.status || 'draft';
+                document.getElementById('postModal').style.display = 'block';
+            }
+
+            static async deletePost(id) {
+                if (!confirm('Are you sure you want to delete this blog post?')) return;
+
+                try {
+                    const response = await fetch(`/api/blog-posts/${id}`, { method: 'DELETE' });
+                    if (!response.ok) throw new Error('Failed to delete post');
+                    
+                    await this.loadPosts();
+                    alert('Blog post deleted successfully');
+                } catch (error) {
+                    console.error('Error deleting blog post:', error);
+                    alert('Failed to delete blog post: ' + error.message);
+                }
+            }
+
+            static closeModal() {
+                document.getElementById('postModal').style.display = 'none';
+            }
+            
+            static async viewComments(postId) {
+                const post = this.posts.find(p => p.id === postId);
+                if (!post) return;
+                
+                try {
+                    const comments = await CommentService.getAllCommentsByBlogPost(postId);
+                    const commentsContent = document.getElementById('commentsContent');
+                    
+                    if (comments.length === 0) {
+                        commentsContent.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No comments for this post yet.</p>';
+                    } else {
+                        commentsContent.innerHTML = `
+                            <h4 style="margin-bottom: 20px; color: var(--ayurveda-primary);">Comments for: ${post.title}</h4>
+                            ${comments.map(comment => `
+                                <div style="border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; background: ${comment.status === 'pending' ? '#fff3cd' : comment.status === 'approved' ? '#d4edda' : '#f8d7da'};">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                                        <div>
+                                            <strong>${comment.authorName}</strong>
+                                            <small style="color: #666; margin-left: 10px;">${comment.authorEmail}</small>
+                                            <br><small style="color: #666;">${new Date(comment.createdAt).toLocaleString()}</small>
+                                        </div>
+                                        <span style="padding: 2px 8px; border-radius: 4px; font-size: 11px; background: ${comment.status === 'pending' ? '#856404' : comment.status === 'approved' ? '#155724' : '#721c24'}; color: white;">
+                                            ${comment.status.toUpperCase()}
+                                        </span>
+                                    </div>
+                                    <p style="margin: 10px 0; line-height: 1.5;">${comment.content}</p>
+                                    <div style="margin-top: 10px;">
+                                        ${comment.status === 'pending' ? `<button class="btn-primary" onclick="BlogManager.approveComment('${comment.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Approve</button>` : ''}
+                                        ${comment.status === 'approved' ? `<button class="btn-secondary" onclick="BlogManager.rejectComment('${comment.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Reject</button>` : ''}
+                                        ${comment.status === 'pending' ? `<button class="btn-secondary" onclick="BlogManager.rejectComment('${comment.id}')" style="font-size: 12px; padding: 4px 8px; margin-right: 5px;">Reject</button>` : ''}
+                                        <button class="btn-danger" onclick="BlogManager.deleteComment('${comment.id}')" style="font-size: 12px; padding: 4px 8px;">Delete</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        `;
+                    }
+                    
+                    document.getElementById('commentsModal').style.display = 'block';
+                } catch (error) {
+                    console.error('Error loading comments:', error);
+                    alert('Failed to load comments: ' + error.message);
+                }
+            }
+            
+            static closeCommentsModal() {
+                document.getElementById('commentsModal').style.display = 'none';
+            }
+            
+            static async approveComment(commentId) {
+                try {
+                    await CommentService.updateComment(commentId, { status: 'approved' });
+                    
+                    // Refresh comments view - find current post
+                    const currentModal = document.getElementById('commentsContent');
+                    const titleElement = currentModal.querySelector('h4');
+                    if (titleElement) {
+                        const postTitle = titleElement.textContent.replace('Comments for: ', '');
+                        const post = this.posts.find(p => p.title === postTitle);
+                        if (post) {
+                            await this.viewComments(post.id);
+                            alert('Comment approved successfully!');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error approving comment:', error);
+                    alert('Failed to approve comment: ' + error.message);
+                }
+            }
+            
+            static async rejectComment(commentId) {
+                try {
+                    await CommentService.updateComment(commentId, { status: 'rejected' });
+                    
+                    // Refresh comments view - find current post
+                    const currentModal = document.getElementById('commentsContent');
+                    const titleElement = currentModal.querySelector('h4');
+                    if (titleElement) {
+                        const postTitle = titleElement.textContent.replace('Comments for: ', '');
+                        const post = this.posts.find(p => p.title === postTitle);
+                        if (post) {
+                            await this.viewComments(post.id);
+                            alert('Comment rejected successfully!');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error rejecting comment:', error);
+                    alert('Failed to reject comment: ' + error.message);
+                }
+            }
+            
+            static async deleteComment(commentId) {
+                if (!confirm('Are you sure you want to delete this comment?')) return;
+                
+                try {
+                    await CommentService.deleteComment(commentId);
+                    
+                    // Refresh comments view
+                    const currentModal = document.getElementById('commentsContent');
+                    const titleElement = currentModal.querySelector('h4');
+                    if (titleElement) {
+                        const postTitle = titleElement.textContent.replace('Comments for: ', '');
+                        const post = this.posts.find(p => p.title === postTitle);
+                        if (post) {
+                            await this.viewComments(post.id);
+                            alert('Comment deleted successfully!');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error deleting comment:', error);
+                    alert('Failed to delete comment: ' + error.message);
+                }
+            }
+
+            static async refreshPosts() {
+                await this.loadPosts();
+            }
+
+            static setupEventListeners() {
+                document.getElementById('statusFilter').addEventListener('change', (e) => {
+                    const selectedStatus = e.target.value;
+                    const filteredPosts = selectedStatus 
+                        ? this.posts.filter(p => p.status === selectedStatus)
+                        : this.posts;
+                    this.displayPosts(filteredPosts);
+                });
+
+                document.getElementById('postForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(e.target);
+                    const postData = {
+                        title: formData.get('title').trim(),
+                        author: formData.get('author').trim(),
+                        excerpt: formData.get('excerpt').trim(),
+                        content: formData.get('content').trim(),
+                        featuredImage: formData.get('featuredImage').trim(),
+                        status: formData.get('status')
+                    };
+
+                    if (!postData.title || !postData.author || !postData.content) {
+                        alert('Please fill in all required fields');
+                        return;
+                    }
+
+                    try {
+                        const url = this.editingId ? `/api/blog-posts/${this.editingId}` : '/api/blog-posts';
+                        const method = this.editingId ? 'PUT' : 'POST';
+                        
+                        const response = await fetch(url, {
+                            method,
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(postData)
+                        });
+                        
+                        if (!response.ok) throw new Error('Failed to save blog post');
+                        
+                        await this.loadPosts();
+                        this.closeModal();
+                        alert(`Blog post ${this.editingId ? 'updated' : 'created'} successfully`);
+                    } catch (error) {
+                        console.error('Error saving blog post:', error);
+                        alert('Failed to save blog post: ' + error.message);
+                    }
+                });
+
+                document.getElementById('postModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'postModal') this.closeModal();
+                });
+            }
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            BlogManager.init();
+        });
+    </script>
+</body>
+</html>
